@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vexel Technology - Aman Srivastava</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app" id="app">
+
+    <!-- ============ LEFT RAIL ============ -->
+    <nav class="rail">
+      <div class="rail-brand">
+        <img src="assets/logo.png" alt="Logo" class="rail-logo">
+        <div class="rail-brand-text">
+          <span class="rail-brand-name">Vexel Technology</span>
+          <span class="rail-brand-sub">Aman Srivastava</span>
+        </div>
+      </div>
+
+      <div class="rail-nav">
+        <button class="rail-btn is-active" data-view="editor">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>New Document</span>
+        </button>
+        <button class="rail-btn" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <span>History</span>
+          <span class="rail-count" id="historyCount">0</span>
+        </button>
+        <button class="rail-btn" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="2" />
+            <path d="M4.5 20c1.4-3.6 4.5-5.5 7.5-5.5s6.1 1.9 7.5 5.5" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+          <span>My Business Profile</span>
+        </button>
+        <button class="rail-btn" data-view="backup">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Backup &amp; Restore</span>
+        </button>
+      </div>
+
+      <div class="rail-foot">
+        <div class="rail-tag">Individual Freelancer</div>
+        <div class="rail-version">v1.0 · local-only</div>
+      </div>
+    </nav>
+
+    <!-- ============ EDITOR VIEW ============ -->
+    <main class="view" id="view-editor">
+
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="docTitleLabel">New Quotation</h1>
+          <span class="doc-number-chip" id="docNumberChip">—</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="segmented" id="docTypeSwitch">
+            <button data-type="quotation" class="is-active">Quotation</button>
+            <button data-type="invoice">Invoice</button>
+            <button data-type="both">Both</button>
+          </div>
+          <div class="segmented" id="statusSwitch">
+            <button data-status="draft" class="is-active">Draft</button>
+            <button data-status="sent">Sent</button>
+            <button data-status="paid">Paid</button>
+          </div>
+          <button class="btn btn-ghost" id="btnResetForm">Clear</button>
+          <button class="btn btn-secondary" id="btnSaveDraft">Save</button>
+          <button class="btn btn-ghost btn-icon" id="btnPrintDoc" title="Print">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+              <path
+                d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-2M6 14h12v7H6v-7Z"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="btn btn-primary" id="btnExportPdf">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <span id="btnExportPdfLabel">Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+
+        <!-- FORM PANE -->
+        <section class="form-pane" id="formPane">
+
+          <div class="mobile-tabs">
+            <button class="mtab is-active" data-tab="edit">Edit</button>
+            <button class="mtab" data-tab="preview">Preview</button>
+          </div>
+
+          <form id="quoteForm" autocomplete="off">
+
+            <fieldset class="card">
+              <legend>Client &amp; Project</legend>
+              <div class="grid-2">
+                <label class="field"><span>Client name</span>
+                  <input type="text" name="clientName" placeholder="e.g. Akash Sharma" required></label>
+                <label class="field"><span>Company / Brand</span>
+                  <input type="text" name="clientCompany" placeholder="e.g. Zyvaa Clinics"></label>
+                <label class="field"><span>Client email</span>
+                  <input type="email" name="clientEmail" placeholder="client@email.com"></label>
+                <label class="field"><span>Client phone</span>
+                  <input type="text" name="clientPhone" placeholder="+91 ..."></label>
+              </div>
+              <label class="field"><span>Project title</span>
+                <input type="text" name="projectTitle" placeholder="e.g. Custom WordPress Website for Zyvaa Clinics"
+                  required></label>
+              <div class="grid-2">
+                <label class="field"><span>Document date</span>
+                  <input type="date" name="docDate"></label>
+                <label class="field" id="validUntilField"><span>Quotation valid until</span>
+                  <input type="date" name="validUntil"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Project Scope</legend>
+              <label class="field"><span>Scope summary</span>
+                <textarea name="scopeSummary" rows="3"
+                  placeholder="e.g. The scope of this project includes the complete design, development, and deployment of a responsive WordPress website for Zyvaa Clinics, using Roxana Aesthetics as the primary design reference."></textarea></label>
+
+              <div class="list-field" data-list="deliverables">
+                <span class="list-field-label">Deliverables</span>
+                <div class="list-items"></div>
+                <button type="button" class="btn-add" data-add="deliverables">+ Add deliverable</button>
+              </div>
+
+              <div class="list-field" data-list="clientProvides">
+                <span class="list-field-label">Client will provide</span>
+                <div class="list-items"></div>
+                <button type="button" class="btn-add" data-add="clientProvides">+ Add item</button>
+              </div>
+
+              <div class="list-field" data-list="qaPoints">
+                <span class="list-field-label">Quality assurance checklist</span>
+                <div class="list-items"></div>
+                <button type="button" class="btn-add" data-add="qaPoints">+ Add checkpoint</button>
+              </div>
+
+              <label class="field"><span>Free support window after delivery (days)</span>
+                <input type="number" name="supportDays" min="0" value="7" style="max-width:120px"></label>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Timeline</legend>
+              <div class="list-field" data-list="timeline">
+                <div class="list-items"></div>
+                <button type="button" class="btn-add" data-add="timeline">+ Add phase</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Cost &amp; Payment</legend>
+              <div class="grid-2" style="max-width:320px">
+                <label class="field"><span>Currency symbol</span>
+                  <input type="text" name="currency" value="₹" maxlength="4"></label>
+                <label class="field"><span>Tax / GST % (optional)</span>
+                  <input type="number" name="taxPercent" min="0" step="0.1" value="0"></label>
+              </div>
+
+              <div class="list-field" data-list="costItems">
+                <div class="cost-header"><span>Description</span><span>Amount</span><span></span></div>
+                <div class="list-items"></div>
+                <button type="button" class="btn-add" data-add="costItems">+ Add line item</button>
+              </div>
+
+              <div class="cost-total-row">
+                <span>Total</span>
+                <span id="totalDisplay">₹0</span>
+              </div>
+
+              <div class="grid-2" id="invoiceMoneyFields">
+                <label class="field"><span>Advance received</span>
+                  <input type="number" name="advanceReceived" value="0"></label>
+                <label class="field"><span>Balance due</span>
+                  <input type="text" id="balanceDueDisplay" disabled></label>
+                <label class="field"><span>Payment due within (days)</span>
+                  <input type="number" name="dueDays" min="0" value="7"></label>
+              </div>
+
+              <label class="field"><span>Payment terms</span>
+                <textarea name="paymentTerms" rows="2"
+                  placeholder="e.g. 50% advance before project start. 50% balance after project completion (before final delivery)."></textarea></label>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Terms &amp; Conditions</legend>
+              <p class="hint" style="margin:-4px 0 10px;">One point per line — these render as a numbered list on the
+                document.</p>
+              <label class="field"><span>Terms &amp; conditions</span>
+                <textarea name="notes" rows="4" placeholder="e.g. Any additional pages will be charged separately.
+Revisions beyond the agreed number will be chargeable.
+Work begins after the advance payment is received."></textarea></label>
+            </fieldset>
+
+          </form>
+        </section>
+
+        <!-- PREVIEW PANE -->
+        <section class="preview-pane" id="previewPane">
+          <div class="preview-scroll">
+            <div class="paper" id="paper"><!-- rendered by app.js --></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ============ HISTORY VIEW ============ -->
+    <main class="view is-hidden" id="view-history">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>History</h1>
+        </div>
+        <div class="topbar-actions">
+          <input type="search" id="historySearch" class="search-input" placeholder="Search client, project, doc #...">
+        </div>
+      </header>
+      <div class="history-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Doc #</th>
+              <th>Type</th>
+              <th>Client</th>
+              <th>Project</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <div class="empty-state is-hidden" id="historyEmpty">
+          <p>No documents yet. Create your first quotation and hit Save.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ PROFILE VIEW ============ -->
+    <main class="view is-hidden" id="view-profile">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>My Business Profile</h1>
+        </div>
+      </header>
+      <div class="profile-wrap">
+        <form id="profileForm">
+          <fieldset class="card">
+            <legend>Identity</legend>
+            <div class="grid-2">
+              <label class="field"><span>Your name</span><input type="text" name="name"></label>
+              <label class="field"><span>Title / role</span><input type="text" name="tagline"
+                  placeholder="e.g. Freelance Web Developer"></label>
+              <label class="field"><span>Email</span><input type="email" name="email"></label>
+              <label class="field"><span>Phone</span><input type="text" name="phone"></label>
+            </div>
+            <div class="grid-2">
+              <label class="field"><span>Address (optional)</span><input type="text" name="address"></label>
+              <label class="field"><span>Website (optional)</span><input type="text" name="website"
+                  placeholder="e.g. yourportfolio.com"></label>
+            </div>
+            <label class="field"><span>PAN / Tax ID (optional)</span><input type="text" name="panId"
+                placeholder="Shown on invoices if filled in"></label>
+            <label class="field"><span>Logo</span>
+              <input type="file" name="logoFile" accept="image/*">
+            </label>
+            <div class="logo-preview-row">
+              <img id="logoPreview" alt="Logo preview">
+              <button type="button" class="btn btn-ghost" id="btnResetLogo">Reset to default logo</button>
+            </div>
+          </fieldset>
+          <fieldset class="card">
+            <legend>Payment Details</legend>
+            <div class="grid-2">
+              <label class="field"><span>UPI ID</span><input type="text" name="upi" placeholder="yourname@upi"></label>
+              <label class="field"><span>Bank account holder</span><input type="text" name="bankHolder"></label>
+              <label class="field"><span>Bank name</span><input type="text" name="bankName"></label>
+              <label class="field"><span>Account number</span><input type="text" name="bankAccount"></label>
+              <label class="field"><span>IFSC</span><input type="text" name="bankIFSC"></label>
+              <label class="field"><span>Swift Code <span style="font-weight:400;color:var(--ink-faint)">(for
+                    international clients)</span></span><input type="text" name="bankSwift"
+                  placeholder="e.g. SBININBBXXX"></label>
+            </div>
+          </fieldset>
+          <fieldset class="card">
+            <legend>Numbering</legend>
+            <div class="grid-2">
+              <label class="field"><span>Quotation prefix</span><input type="text" name="quotePrefix"
+                  placeholder="QUO"></label>
+              <label class="field"><span>Invoice prefix</span><input type="text" name="invoicePrefix"
+                  placeholder="INV"></label>
+              <label class="field"><span>Next quotation number</span><input type="number" name="quoteCounter"
+                  min="1"></label>
+              <label class="field"><span>Next invoice number</span><input type="number" name="invoiceCounter"
+                  min="1"></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+          <span class="save-confirm is-hidden" id="profileSaved">Saved ✓</span>
+        </form>
+      </div>
+    </main>
+
+    <!-- ============ BACKUP VIEW ============ -->
+    <main class="view is-hidden" id="view-backup">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Backup &amp; Restore</h1>
+        </div>
+      </header>
+      <div class="profile-wrap">
+        <fieldset class="card">
+          <legend>Why this matters</legend>
+          <p class="hint">Everything — your profile, payment details, document numbering, and saved history — lives only
+            in this browser's local storage. Nothing is sent anywhere. If you clear browser data, switch devices, or
+            switch browsers, you'll lose it unless you export a backup first.</p>
+        </fieldset>
+        <fieldset class="card">
+          <legend>Export</legend>
+          <p class="hint">Download everything as a single JSON file. Keep it somewhere safe (e.g. your own private Drive
+            folder).</p>
+          <button class="btn btn-primary" id="btnExportJson">Download backup (.json)</button>
+        </fieldset>
+        <fieldset class="card">
+          <legend>Restore</legend>
+          <p class="hint">Importing will overwrite your current profile, numbering, and history in this browser.</p>
+          <input type="file" id="importFile" accept="application/json">
+        </fieldset>
+      </div>
+    </main>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/vendor/html2canvas.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
