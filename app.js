@@ -507,7 +507,12 @@ function renderQuotationSection() {
           <tbody>${costItems.map((i, idx) => `<tr><td class="sr">${idx + 1}</td><td>${escapeHtml(i.description)}</td><td>${money(i.amount, doc.currency)}</td></tr>`).join('')}</tbody>
           <tfoot>${renderCostTfoot(totals)}</tfoot>
         </table>
-        ${doc.paymentTerms ? `<p style="margin-top:12px;"><i>Payment Terms:</i> ${escapeHtml(doc.paymentTerms)}</p>` : ''}
+        ${doc.paymentTerms ? `
+  <p style="margin-top:12px; line-height:1.7;">
+    <i>Payment Terms:</i><br>
+    ${escapeHtml(doc.paymentTerms).replace(/\r?\n/g, '<br>')}
+  </p>
+` : ''}
       </div>
 
       ${renderTermsList()}
